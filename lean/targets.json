@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-004131-C967-LaviEntrywisePowerSumAboveTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $1\\le r\\le n$ and every real $p>2$, prove the exact maximum\n\n$$\n\\max_{\\substack{A\\in\\mathbb R^{n\\times n}\\ \\mathrm{doubly\\ stochastic}\\\\ \\operatorname{rank}_{\\mathbb R} A\\le r}}\\ \\sum_{i,j=1}^{n} a_{ij}^{p}=r-1+(n-r+1)^{2-p}.\n$$\n\nProve that the maximum is attained by $I_{r-1}\\oplus J_{n-r+1}$, where $J_s$ is the $s\\times s$ matrix with all entries equal to $1/s$. For $r=1$ the attaining matrix is $J_n$.",
+          "title": "Lavi’s sharp entrywise power-sum bound above exponent two",
+          "value": "The exact value gives a sharp rank-dependent bound for every real exponent above two. The attaining block sizes explain the larger cubic score in Lavi’s order-four, rank-two example."
+        },
+        "zh": {
+          "statement": "给定整数 $1\\le r\\le n$ 和任意实数 $p>2$。证明在秩至多为 $r$ 的 $n$ 阶实双随机矩阵 $A=(a_{ij})$ 中，逐项幂和的精确最大值为\n\n$$\n\\max_A\\sum_{i,j=1}^{n}a_{ij}^{p}=r-1+(n-r+1)^{2-p}.\n$$\n\n证明 $I_{r-1}\\oplus J_{n-r+1}$ 达到此最大值，其中 $J_s$ 是所有元素均为 $1/s$ 的 $s\\times s$ 矩阵。当 $r=1$ 时，取 $J_n$。",
+          "title": "Lavi 双随机矩阵的尖锐逐项幂和上界（实指数大于二）",
+          "value": "精确最大值给出了所有大于二的实指数下依赖于秩的尖锐界。达到等号的块大小解释了 Lavi 的四阶秩二例子中较大的三次幂和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Lavi"
+        ],
+        "locator": "arXiv:2612.02539v1, §6.4, “Limits of balanced-block extremality,” closing paragraph, p. 23. The power question is the clause “treating all exponents above two”.",
+        "path": "README.md",
+        "prior_credit": "Lavi’s Theorem 6.3 gives the sharp entrywise power-sum upper bound for $1<p\\le 2$, and Eq. (6.11) compares two cubic examples. Andrii Riazanov and Mikhail Vyalyi introduced the row-elimination transformation in §4.1 of arXiv:1704.06507v1 and used it for mutual information in Theorem 4.1. Lavi’s §6.3 remark combines row elimination and deterministic channel rounding for the marginal-sensitive mutual-information bound. The full $p>2$ upper bound and attaining block construction are formalized in TrureTuring at ee7fa2a38c08e960e55785b88191af7a521273ca, in LaviResult.power_sum_le and LaviResult.exists_power_sum_eq.",
+        "revision": "ee00c932db27c4c39f83b6b35512749d07bf4922",
+        "sha256": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905"
+      },
+      "state": "preparing",
+      "target_digest": "0e376549f5269687dc5b2be1d37b05a3dbc37b0d265e3e4454175812f42e37c4"
+    }
+  }
 }
