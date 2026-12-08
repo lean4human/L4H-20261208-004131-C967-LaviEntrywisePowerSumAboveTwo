@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses permit n=r=1 and r=n. The quadratic endpoint p=2 belongs to Theorem 6.3.",
+      "clause": "size-and-real-exponent",
+      "conclusion": "The remaining proposition gives both a universal bound and an attained equality for every such triple.",
+      "definitions": "The paper uses k for the rank cap and α for the power exponent in §6.2 and §6.4. Lean uses r and p.",
+      "dependencies": "Mathlib natural and real orders and real powers. No integrality assumption on p.",
+      "hypotheses": "The order constraints 1 ≤ r ≤ n and strict 2 < p appear as three antecedents.",
+      "nonvacuity": "For each admissible n,r, the uniform J_n is feasible and p=3 is an example of the permitted real exponents.",
+      "quantifiers": "Both languages universally quantify n, r and real p. Naturals represent the positive integer sizes without loss.",
+      "scope_and_credit": "Lavi §6.4, p. 23 reserves all exponents above two. The precise extremum is the formalized answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one and full allowed rank are included. Unit row and column sums imply every entry lies in [0,1].",
+      "clause": "feasible-real-matrices",
+      "conclusion": "The feasible matrix is the argument of the universal inequality. The same feasibility predicates apply to the constructed witness.",
+      "definitions": "Mathlib mem_doublyStochastic_iff_sum identifies membership with nonnegativity and both unit marginal sums. Matrix.rank over ℝ is ordinary real rank.",
+      "dependencies": "Mathlib.Analysis.Convex.DoublyStochasticMatrix and Mathlib.LinearAlgebra.Matrix.Rank.",
+      "hypotheses": "Both bilingual statements and assumptions use rank at most r, with no requirement of equality of rank, symmetry, or additional sign restriction beyond double stochasticity.",
+      "nonvacuity": "J_n has rank one for positive n and satisfies both sums.",
+      "quantifiers": "Every real square matrix on n indices is included, subject to the two feasibility predicates.",
+      "scope_and_credit": "The domain is the ordinary real doubly stochastic problem in Theorem 6.3 and §6.4. The separate entrywise modulus extension in Theorem 6.3 is outside this explicitly stated scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r=1 the value is n^(2-p); for r=n it equals n; for n=4,r=2,p=3 it is 4/3 as in Eq. (6.11).",
+      "clause": "sharp-upper-bound",
+      "conclusion": "The target contains (∑ i, ∑ j, A i j ^ p) ≤ M and an equality witness, precisely the mathematical maximum claimed by both languages.",
+      "definitions": "Real exponentiation is selected by p : ℝ. Both dimensions and the rank cap are cast to ℝ in M. The double finite sum ranges over all entries.",
+      "dependencies": "The fixed source declaration LaviResult.power_sum_le at line 718 applies using hp.le. It uses convex row reduction and the block-partition power inequality for 2 ≤ p.",
+      "hypotheses": "With 1 ≤ r ≤ n, the base n-r+1 is positive. p>2 implies the exponent 2-p is negative and 0^p=0.",
+      "nonvacuity": "The feasible set includes the designated block witness, and the bound is quantified over the whole feasible set.",
+      "quantifiers": "The value M depends on every admitted n,r,p and bounds all feasible A.",
+      "scope_and_credit": "The explicit formula is a settlement of the question posed in §6.4. Lavi Theorem 6.3 treats 1<p≤2 and Eq. (6.11) only compares two cubic examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When r=1 there is only the large fiber, yielding J_n. When r=n all fibers have size one and the matrix is the identity.",
+      "clause": "attaining-block-sizes",
+      "conclusion": "The conditions encode exactly one uniform block of the prescribed size and r-1 singletons, after simultaneous relabeling of indices.",
+      "definitions": "A fiber has the cardinality of the Fin n indices with that label. Each label is occupied because all specified sizes are positive.",
+      "dependencies": "LaviResult.exists_power_sum_eq at line 758 yields the labeling with these sizes and the subsequent feasibility and equality predicates.",
+      "hypotheses": "The size constraints 1≤r≤n give a positive distinguished size, and the sizes total (n-r+1)+(r-1)=n.",
+      "nonvacuity": "The fiber cardinalities are realizable by arranging the n indices into those sizes. Upstream constructs a labeling via a finite equivalence.",
+      "quantifiers": "Existentially chooses a labeling and one distinguished label; all other labels satisfy the singleton condition.",
+      "scope_and_credit": "The explicit attaining pattern belongs to the power subquestion and agrees with the unbalanced rank-two cubic example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton fibers give diagonal entries one. If all labels coincide, all entries are 1/n.",
+      "clause": "witness-definition",
+      "conclusion": "The matrix realizes the direct sum described in English and Chinese, with labels only determining the order of rows and columns.",
+      "definitions": "The equality test selects the uniform same-fiber entry. The reciprocal is defined over ℝ and its denominator is positive for the fiber of i.",
+      "dependencies": "The frozen let definitions are definitionally equal to LaviBlocks.fiberSize and LaviBlocks.blockMatrix from the pinned module.",
+      "hypotheses": "All prescribed fiber sizes are positive. Each row lies in an occupied fiber; its same-fiber entries sum to one and all others vanish.",
+      "nonvacuity": "Choosing consecutive groups gives the displayed direct sum itself; any allowed labeling gives a simultaneously permuted version with the same rank and sum.",
+      "quantifiers": "For every pair of indices i,j the block matrix is defined from the chosen labeling.",
+      "scope_and_credit": "This is the fiber encoding of the exact uniform-block witness, not an additional hypothesis on all feasible matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the rank-one case the large block contributes n^2*(1/n)^p=n^(2-p); in full rank all n singleton entries contribute one.",
+      "clause": "witness-feasibility-and-equality",
+      "conclusion": "The target proves attainment of the universal upper bound by a feasible block matrix. Reordering the labels simultaneously gives the prescribed direct sum, preserving its objective and rank.",
+      "definitions": "The term M is the stated real expression; the witness sum uses every matrix entry, including zeros between fibers.",
+      "dependencies": "From hp : 2 < p, zero_lt_two.trans hp gives 0 < p and Or.inl (ne_of_gt hp0) supplies the hypothesis p ≠ 0 ∨ r = 1 of exists_power_sum_eq.",
+      "hypotheses": "All occupied blocks have positive integer size, with p>2 implying p≠0.",
+      "nonvacuity": "Every prescribed block is doubly stochastic and rank one. The rank of the block sum is r and hence satisfies rank ≤ r.",
+      "quantifiers": "The very same labeling in the existential witness satisfies feasibility and equality, for arbitrary admissible n,r,p.",
+      "scope_and_credit": "Attainment and the universal inequality together answer the precise maximum question. The result is documented in the fixed trureturing source, not attributed as a theorem in the arXiv paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bee4ceb88a3912b7fb639ab2ffeec59a38a936af15198cfae55a6530a166feb",
+  "repository": "lean4human/L4H-20261208-004131-C967-LaviEntrywisePowerSumAboveTwo",
+  "reviewer_operation": "site-review-vSbBLjtFFaB82yA1FC-c8YFtt0cqpiCL6W6hcVhMCRY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source contains an explicit maximum, the direct-sum witness, definitions, and the verbatim §6.4 question. All English and Chinese substantive clauses map to the exact proposition: admissible dimensions and real exponent, ordinary real doubly stochastic rank-bounded domain, explicit upper bound, positive fiber sizes, uniform-block entries, rank and stochasticity of the attaining witness, and equality of its objective. The paper establishes Theorem 6.3 only up to exponent two, and its cubic comparison illustrates the failure of balanced blocks. The registered formula is the independently named power answer found in the pinned formal source. The other §6.4 question is arbitrary convex optimization over finite partitions, which alone requires an additional partition optimization to yield this closed form. The paper version reserves both questions and general divergences. The present scope matches the power clause and the ordinary real matrix domain of §6.4.",
+  "source_digest": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $1\\le r\\le n$ and every real $p>2$",
+      "id": "size-and-real-exponent",
+      "lean_fragment": "∀ (n r : ℕ) (p : ℝ), 1 ≤ r → r ≤ n → 2 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real matrix $A=(a_{ij})$ is doubly stochastic if all its entries are nonnegative and each row sum and each column sum equals one. Rank is ordinary real matrix rank.",
+      "id": "feasible-real-matrices",
+      "lean_fragment": "∀ A : Matrix (Fin n) (Fin n) ℝ,\n      A ∈ doublyStochastic ℝ (Fin n) → A.rank ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i,j=1}^{n} a_{ij}^{p}=r-1+(n-r+1)^{2-p}.",
+      "id": "sharp-upper-bound",
+      "lean_fragment": "let M := (r : ℝ) - 1 + ((n : ℝ) - (r : ℝ) + 1) ^ (2 - p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the maximum is attained by $I_{r-1}\\oplus J_{n-r+1}$, where $J_s$ is the $s\\times s$ matrix with all entries equal to $1/s$.",
+      "id": "attaining-block-sizes",
+      "lean_fragment": "∃ (c : Fin n → Fin r) (large : Fin r),\n      fiberSize c large = n - r + 1 ∧\n      (∀ b : Fin r, b ≠ large → fiberSize c b = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Entries with the same label equal the reciprocal of that fiber’s size, and entries with different labels equal zero.",
+      "id": "witness-definition",
+      "lean_fragment": "fun i j => if c j = c i then (fiberSize c (c i) : ℝ)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r=1$ the attaining matrix is $J_n$.",
+      "id": "witness-feasibility-and-equality",
+      "lean_fragment": "blockMatrix c ∈ doublyStochastic ℝ (Fin n) ∧\n      (blockMatrix c).rank ≤ r ∧\n      (∑ i, ∑ j, blockMatrix c i j ^ p) = M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ee00c932db27c4c39f83b6b35512749d07bf4922",
+  "reading": {
+    "en": {
+      "contribution": "The exact rank-dependent upper bound is proved for every real p>2 and attained by one large uniform block and r−1 singleton blocks.",
+      "credit": "Yair Lavi posed the extension in arXiv:2612.02539v1, §6.4, after Theorem 6.3 and Eq. (6.11). Riazanov and Vyalyi introduced row elimination in arXiv:1704.06507v1 §4.1. Lavi’s §6.3 remark uses elimination and deterministic rounding for mutual information. The exact power formula and witness are formalized by TrureTuring at ee7fa2a38c08e960e55785b88191af7a521273ca, LaviResult.power_sum_le and LaviResult.exists_power_sum_eq.",
+      "motivation": "Lavi’s §6.4 compares the cubic scores 1 and 4/3 at order four and rank cap two. The sharp formula determines the full real-exponent range above two.",
+      "statement": "For every pair of integers $1\\le r\\le n$ and every real $p>2$, prove the exact maximum\n\n$$\n\\max_{\\substack{A\\in\\mathbb R^{n\\times n}\\ \\mathrm{doubly\\ stochastic}\\\\ \\operatorname{rank}_{\\mathbb R} A\\le r}}\\ \\sum_{i,j=1}^{n} a_{ij}^{p}=r-1+(n-r+1)^{2-p}.\n$$\n\nProve that the maximum is attained by $I_{r-1}\\oplus J_{n-r+1}$, where $J_s$ is the $s\\times s$ matrix with all entries equal to $1/s$. For $r=1$ the attaining matrix is $J_n$.",
+      "title": "Lavi’s sharp entrywise power-sum bound above exponent two"
+    },
+    "zh": {
+      "contribution": "在实双随机矩阵的秩上限约束下，本题确定逐项幂和的精确上界，并由一个大均匀块与 r−1 个单元素块达到。",
+      "credit": "Yair Lavi 在 arXiv:2612.02539v1 第 6.4 节提出指数大于二的后续问题。Riazanov 与 Vyalyi 的 arXiv:1704.06507v1 第 4.1 节给出行消去法，Lavi 第 6.3 节的备注将行消去与确定性舍入用于互信息界。完整幂和公式和取等构造由 TrureTuring 固定提交 ee7fa2a38c08e960e55785b88191af7a521273ca 的 LaviResult.power_sum_le 和 LaviResult.exists_power_sum_eq 形式化。",
+      "motivation": "Lavi 第 6.4 节对比四阶秩二双随机矩阵的三次幂和 1 与 4/3。尖锐公式给出所有大于二的实指数下的极值。",
+      "statement": "给定整数 $1\\le r\\le n$ 和任意实数 $p>2$。证明在秩至多为 $r$ 的 $n$ 阶实双随机矩阵 $A=(a_{ij})$ 中，逐项幂和的精确最大值为\n\n$$\n\\max_A\\sum_{i,j=1}^{n}a_{ij}^{p}=r-1+(n-r+1)^{2-p}.\n$$\n\n证明 $I_{r-1}\\oplus J_{n-r+1}$ 达到此最大值，其中 $J_s$ 是所有元素均为 $1/s$ 的 $s\\times s$ 矩阵。当 $r=1$ 时，取 $J_n$。",
+      "title": "Lavi 双随机矩阵的尖锐逐项幂和上界（实指数大于二）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-004131-C967-LaviEntrywisePowerSumAboveTwo",
+  "review_scope": {
+    "boundary_cases": "r=1 gives J_n and n^(2-p), r=n gives identity and value n, n=r=1 gives one. At p=2 Theorem 6.3 already gives r. For zero entries p>2 gives zero. At n=4,r=2,p=3 the score is 4/3.",
+    "correspondence": {
+      "conclusion": "The conjunction of the universal inequality with existence of the named block pattern at equality is an attained exact maximum r−1+(n−r+1)^(2−p).",
+      "correspondence": "Both translations, the actual frozen README and exact Target.lean agree on every mathematical condition. A permutation simultaneously groups the witness fibers, preserving rank, double stochasticity and the entrywise sum. The strict p>2 comes from the separate clause in §6.4. The formula is a precise answer to that question and is supported in fixed upstream Lean.",
+      "definitions": "Real n×n matrices with nonnegative entries and all row and column sums one correspond to Matrix (Fin n) (Fin n) ℝ and doublyStochastic ℝ (Fin n). A.rank is ordinary real rank. Real.rpow is selected by p : ℝ. Fiber cardinality and reciprocal entries encode the uniform direct sum.",
+      "hypotheses": "The universal quantifiers are n,r natural with 1≤r≤n and p real with p>2. The upper bound is conditional on double stochasticity and rank≤r. The witness has the same feasibility conditions.",
+      "reviewer": "site-review-vSbBLjtFFaB82yA1FC-c8YFtt0cqpiCL6W6hcVhMCRY",
+      "scope": "Ordinary real doubly stochastic matrices with the ordinary rank cap, all real p>2. The general convex question has its own finite partition formula with arbitrary ConvexOn f and includes its f(0) baseline and every admissible partition. The separately mentioned general divergences and modulus-rank extension lie outside the precise stated scope.",
+      "source_statement": "Yair Lavi, arXiv:2612.02539v1, p. 23 §6.4 closing paragraph explicitly reserves treating all exponents above two. Theorem 6.3 gives the range 1<α≤2 and Eq. (6.11) compares J₂⊕J₂ and J₁⊕J₃. The frozen manuscript and both languages formulate the sharp maximum as an open question with the answer supplied by the pinned formal result."
+    },
+    "dependencies": "Read the actual frozen repository at ee00c932db27c4c39f83b6b35512749d07bf4922, including Target.lean, README.md, lean/targets.json and PROOF_SUBMISSION.md. Pinned trureturing ee7fa2a38c08e960e55785b88191af7a521273ca, LaviConvexEntrywise.lean lines 718 and 758 prove the two conjuncts. Independent Lean 4.35.0 compilation against the existing pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 cache succeeded.",
+    "domains": "All n,r with 1≤r≤n, real p>2, and square real matrices on Fin n. Natural-number subtraction in the witness and real subtraction in M agree under r≤n.",
+    "nonvacuity": "The domain is nonempty for every allowed triple: the partition into r−1 singletons and one positive fiber of size n−r+1 gives a real doubly stochastic feasible matrix of rank r.",
+    "preparer": "site-publication-ee00c932db27c4c39f83b6b35512749d07bf4922",
+    "reviewer": "site-review-vSbBLjtFFaB82yA1FC-c8YFtt0cqpiCL6W6hcVhMCRY",
+    "source_sha256": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905",
+    "target_digest": "0e376549f5269687dc5b2be1d37b05a3dbc37b0d265e3e4454175812f42e37c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Lavi"
+    ],
+    "locator": "arXiv:2612.02539v1, §6.4, “Limits of balanced-block extremality,” closing paragraph, p. 23. The power question is the clause “treating all exponents above two”.",
+    "path": "README.md",
+    "prior_credit": "Lavi’s Theorem 6.3 gives the sharp entrywise power-sum upper bound for $1<p\\le 2$, and Eq. (6.11) compares two cubic examples. Andrii Riazanov and Mikhail Vyalyi introduced the row-elimination transformation in §4.1 of arXiv:1704.06507v1 and used it for mutual information in Theorem 4.1. Lavi’s §6.3 remark combines row elimination and deterministic channel rounding for the marginal-sensitive mutual-information bound. The full $p>2$ upper bound and attaining block construction are formalized in TrureTuring at ee7fa2a38c08e960e55785b88191af7a521273ca, in LaviResult.power_sum_le and LaviResult.exists_power_sum_eq.",
+    "revision": "ee00c932db27c4c39f83b6b35512749d07bf4922",
+    "sha256": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905"
+  },
+  "source_digest": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905",
+  "sources": {
+    "README.md": {
+      "sha256": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.DoublyStochasticMatrix\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n r : ℕ) (p : ℝ), 1 ≤ r → r ≤ n → 2 < p →\n    let fiberSize (c : Fin n → Fin r) (b : Fin r) : ℕ :=\n      (Finset.univ.filter (fun i => c i = b)).card\n    let blockMatrix (c : Fin n → Fin r) : Matrix (Fin n) (Fin n) ℝ :=\n      fun i j => if c j = c i then (fiberSize c (c i) : ℝ)⁻¹ else 0\n    let M := (r : ℝ) - 1 + ((n : ℝ) - (r : ℝ) + 1) ^ (2 - p)\n    (∀ A : Matrix (Fin n) (Fin n) ℝ,\n      A ∈ doublyStochastic ℝ (Fin n) → A.rank ≤ r → (∑ i, ∑ j, A i j ^ p) ≤ M) ∧\n    (∃ (c : Fin n → Fin r) (large : Fin r),\n      fiberSize c large = n - r + 1 ∧\n      (∀ b : Fin r, b ≠ large → fiberSize c b = 1) ∧\n      blockMatrix c ∈ doublyStochastic ℝ (Fin n) ∧\n      (blockMatrix c).rank ≤ r ∧\n      (∑ i, ∑ j, blockMatrix c i j ^ p) = M)\n",
+    "state": "preparing",
+    "target_digest": "0e376549f5269687dc5b2be1d37b05a3dbc37b0d265e3e4454175812f42e37c4"
+  },
+  "target_id": "proposition"
+}
