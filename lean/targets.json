@@ -24,6 +24,30 @@
           "value": "精确最大值给出了所有大于二的实指数下依赖于秩的尖锐界。达到等号的块大小解释了 Lavi 的四阶秩二例子中较大的三次幂和。"
         }
       },
+      "review": {
+        "boundary_cases": "r=1 gives J_n and n^(2-p), r=n gives identity and value n, n=r=1 gives one. At p=2 Theorem 6.3 already gives r. For zero entries p>2 gives zero. At n=4,r=2,p=3 the score is 4/3.",
+        "correspondence": {
+          "conclusion": "The conjunction of the universal inequality with existence of the named block pattern at equality is an attained exact maximum r−1+(n−r+1)^(2−p).",
+          "correspondence": "Both translations, the actual frozen README and exact Target.lean agree on every mathematical condition. A permutation simultaneously groups the witness fibers, preserving rank, double stochasticity and the entrywise sum. The strict p>2 comes from the separate clause in §6.4. The formula is a precise answer to that question and is supported in fixed upstream Lean.",
+          "definitions": "Real n×n matrices with nonnegative entries and all row and column sums one correspond to Matrix (Fin n) (Fin n) ℝ and doublyStochastic ℝ (Fin n). A.rank is ordinary real rank. Real.rpow is selected by p : ℝ. Fiber cardinality and reciprocal entries encode the uniform direct sum.",
+          "hypotheses": "The universal quantifiers are n,r natural with 1≤r≤n and p real with p>2. The upper bound is conditional on double stochasticity and rank≤r. The witness has the same feasibility conditions.",
+          "reviewer": "site-review-vSbBLjtFFaB82yA1FC-c8YFtt0cqpiCL6W6hcVhMCRY",
+          "scope": "Ordinary real doubly stochastic matrices with the ordinary rank cap, all real p>2. The general convex question has its own finite partition formula with arbitrary ConvexOn f and includes its f(0) baseline and every admissible partition. The separately mentioned general divergences and modulus-rank extension lie outside the precise stated scope.",
+          "source_statement": "Yair Lavi, arXiv:2612.02539v1, p. 23 §6.4 closing paragraph explicitly reserves treating all exponents above two. Theorem 6.3 gives the range 1<α≤2 and Eq. (6.11) compares J₂⊕J₂ and J₁⊕J₃. The frozen manuscript and both languages formulate the sharp maximum as an open question with the answer supplied by the pinned formal result."
+        },
+        "dependencies": "Read the actual frozen repository at ee00c932db27c4c39f83b6b35512749d07bf4922, including Target.lean, README.md, lean/targets.json and PROOF_SUBMISSION.md. Pinned trureturing ee7fa2a38c08e960e55785b88191af7a521273ca, LaviConvexEntrywise.lean lines 718 and 758 prove the two conjuncts. Independent Lean 4.35.0 compilation against the existing pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 cache succeeded.",
+        "domains": "All n,r with 1≤r≤n, real p>2, and square real matrices on Fin n. Natural-number subtraction in the witness and real subtraction in M agree under r≤n.",
+        "evidence": {
+          "audit_sha256": "49aec125a00155d28701d04a9ed3bcf364be57fc04fa2df966111a3ec52e0430",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bee4ceb88a3912b7fb639ab2ffeec59a38a936af15198cfae55a6530a166feb"
+        },
+        "nonvacuity": "The domain is nonempty for every allowed triple: the partition into r−1 singletons and one positive fiber of size n−r+1 gives a real doubly stochastic feasible matrix of rank r.",
+        "preparer": "site-publication-ee00c932db27c4c39f83b6b35512749d07bf4922",
+        "reviewer": "site-review-vSbBLjtFFaB82yA1FC-c8YFtt0cqpiCL6W6hcVhMCRY",
+        "source_sha256": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905",
+        "target_digest": "0e376549f5269687dc5b2be1d37b05a3dbc37b0d265e3e4454175812f42e37c4"
+      },
       "source": {
         "authors": [
           "Yair Lavi"
@@ -34,7 +58,7 @@
         "revision": "ee00c932db27c4c39f83b6b35512749d07bf4922",
         "sha256": "3494b01361e339bae0a726af9d01c618a1a800c13e0e02dde2a7c8a6e2ced905"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e376549f5269687dc5b2be1d37b05a3dbc37b0d265e3e4454175812f42e37c4"
     }
   }
